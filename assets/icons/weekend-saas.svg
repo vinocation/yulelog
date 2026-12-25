@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="35%" r="58%">
+      <stop offset="0%" stop-color="#e39266" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#170f0d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#160f0d"/>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Precision Launch Rocket / Window Grid -->
+  <path d="M64 28c14 10 20 26 20 44H44c0-18 6-34 20-44Z" stroke="#ffd8bd" stroke-width="4.4" stroke-linejoin="round"/>
+  <circle cx="64" cy="54" r="6" stroke="#f4c553" stroke-width="4"/>
+  <path d="M44 68l-10 12h14M84 68l10 12H80M56 82v14M64 82v18M72 82v14" stroke="#e39266" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

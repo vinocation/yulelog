@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#8de8c4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0b1412" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#0b1412"/>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Luminous Breathing Focus Ring -->
+  <circle cx="64" cy="64" r="34" stroke="#8de8c4" stroke-width="3.6" stroke-opacity="0.32"/>
+  <path d="M64 30a34 34 0 1 1-27.5 14" stroke="#d4ffef" stroke-width="4.8" stroke-linecap="round"/>
+  <path d="M64 46v18l12 8" stroke="#f6e7cb" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

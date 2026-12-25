@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#b993d6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#110c1c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#100c1b"/>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Optical Prism + Orbital Rings -->
+  <ellipse cx="64" cy="64" rx="38" ry="16" transform="rotate(-30 64 64)" stroke="#c7a5e8" stroke-width="3.6" stroke-opacity="0.72"/>
+  <ellipse cx="64" cy="64" rx="38" ry="16" transform="rotate(30 64 64)" stroke="#f5d38c" stroke-width="3.6" stroke-opacity="0.78"/>
+  <polygon points="64,34 86,78 42,78" stroke="#fff3d6" stroke-width="4.2" stroke-linejoin="round"/>
+  <circle cx="64" cy="62" r="4.5" fill="#fff3d6"/>
+</svg>

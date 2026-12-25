@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="35%" r="58%">
+      <stop offset="0%" stop-color="#e9c46a" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#14100b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#14100b"/>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Clean Paper Sheet + Distilled Insight Lines -->
+  <rect x="34" y="26" width="60" height="76" rx="11" stroke="#f5dca0" stroke-width="4.2"/>
+  <path d="M48 48h32M48 63h26M48 78h18" stroke="#e9c46a" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M82 72l2.2 5.8L90 80l-5.8 2.2L82 88l-2.2-5.8L74 80l5.8-2.2L82 72Z" fill="#fff4cf"/>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.1",
+  "title": "Your Name's 2026 Yulelog",
+  "titleZh": "你的名字 的 2026 Yulelog",
+  "titleEn": "Your Name's 2026 Yulelog",
+  "owner": "yourname",
+  "socialHandle": "",
+  "year": 2026,
+  "date": "2026-12-25",
+  "subtitle": "Your AI sessions, turned into warm holiday lights & gifts.",
+  "subtitleZh": "把这一年的 AI 对话，点亮成温暖的树灯与礼物。",
+  "stats": {
+    "totalSessions": 120,
+    "activeMonths": 8,
+    "lateNightSessions": 9,
+    "totalCommits": 84,
+    "peakWindow": "14:00 – 18:00",
+    "tools": [
+      { "name": "Claude Code", "sessions": 55, "color": "#B993D6" },
+      { "name": "Codex", "sessions": 40, "color": "#7CC4B8" },
+      { "name": "OpenCode", "sessions": 25, "color": "#D97D54" }
+    ],
+    "monthly": [
+      { "month": "2026-09", "sessions": 20 },
+      { "month": "2026-10", "sessions": 28 },
+      { "month": "2026-11", "sessions": 32 },
+      { "month": "2026-12", "sessions": 40 }
+    ]
+  },
+  "gifts": [
+    {
+      "id": "flagship-app",
+      "name": "My Flagship App",
+      "tagline": "A one-line summary of your favorite creation this year",
+      "taglineEn": "A one-line summary of your favorite creation this year",
+      "taglineZh": "一句话概括今年最满意的主力作品",
+      "story": "Describe what you built with AI, why it mattered, or a memorable late-night breakthrough.",
+      "storyEn": "Describe what you built with AI, why it mattered, or a memorable late-night breakthrough.",
+      "storyZh": "记录你和 AI 一起打造它的故事，或者某个难忘的深夜突破。",
+      "size": "large",
+      "date": "2026-12",
+      "commits": 42,
+      "tags": ["TypeScript", "AI"],
+      "url": "https://github.com/yourname/flagship-app",
+      "wrapColor": "#9b2c2c",
+      "ribbonColor": "#e9c46a"
+    },
+    {
+      "id": "weekend-tool",
+      "name": "Weekend CLI Tool",
+      "tagline": "A tiny utility that saved hours every week",
+      "taglineEn": "A tiny utility that saved hours every week",
+      "taglineZh": "每周省下数小时的周末小工具",
+      "story": "Built in a single cozy Saturday afternoon.",
+      "storyEn": "Built in a single cozy Saturday afternoon.",
+      "storyZh": "在一个安静的周六下午一气呵成。",
+      "size": "medium",
+      "date": "2026-10",
+      "commits": 14,
+      "tags": ["Python", "CLI"],
+      "url": "",
+      "wrapColor": "#2d5a43",
+      "ribbonColor": "#f4d58d"
+    }
+  ]
+}
