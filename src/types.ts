@@ -1,5 +1,3 @@
-import type * as THREE from 'three';
-
 export type Lang = 'zh' | 'en';
 export type ThemeKey = 'rose-quartz' | 'ice-galaxy' | 'twin-gold' | 'emerald-fir';
 export type EffectKey = 'snow' | 'lights' | 'halo' | 'fireworks';
@@ -108,20 +106,20 @@ export interface ThemeFaviconPalette {
 }
 
 export interface ThemeConfig {
-  readonly bottom: THREE.Color;
-  readonly mid: THREE.Color;
-  readonly top: THREE.Color;
-  readonly leafBase: THREE.Color;
-  readonly leafEmissive: THREE.Color;
-  readonly glint: THREE.Color;
-  readonly frost: THREE.Color;
-  readonly ribbon: THREE.Color;
-  readonly baubleA: THREE.Color;
-  readonly baubleB: THREE.Color;
-  readonly bokeh: THREE.Color;
-  readonly floor: THREE.Color;
-  readonly halo: THREE.Color;
-  readonly core: THREE.Color;
+  readonly bottom: string;
+  readonly mid: string;
+  readonly top: string;
+  readonly leafBase: string;
+  readonly leafEmissive: string;
+  readonly glint: string;
+  readonly frost: string;
+  readonly ribbon: string;
+  readonly baubleA: string;
+  readonly baubleB: string;
+  readonly bokeh: string;
+  readonly floor: string;
+  readonly halo: string;
+  readonly core: string;
   readonly posterBg: readonly [string, string];
   readonly accentHex: string;
   readonly accentStrongHex: string;

@@ -1,10 +1,8 @@
-import * as THREE from 'three';
 import './flagship.css';
 import { MusicBoxAudio } from './audio';
 import { AI_SNIPPETS, getGiftField, getTreeTitle, I18N } from './i18n';
 import { derivePersona, loadTreeData } from './persona';
-import { exportSocialPoster } from './poster';
-import { YulelogScene } from './scene';
+import type { YulelogScene } from './scene';
 import { getGiftThemeColors, getThemedIconSrc, updateDynamicFavicon } from './themes';
 import {
   isEffectKey,
@@ -40,7 +38,8 @@ function setText(id: string, value: string): void {
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const audio = new MusicBoxAudio();
-const clock = new THREE.Clock();
+let lastFrameMs = 0;
+let elapsedSec = 0;
 
 let lang: Lang = detectInitialLang();
 let data: TreeData | null = null;
@@ -105,7 +104,7 @@ function syncDockState(): void {
 }
 
 function renderGiftCardContent(idx: number): void {
-  const g = sceneCtrl?.getGiftData(idx);
+  const g = data?.gifts[idx] ?? sceneCtrl?.getGiftData(idx);
   if (!g || !giftCardEl) return;
   const tr = I18N[lang];
   const { wrap: wrapCol, ribbon: ribCol } = getGiftThemeColors(idx, currentTheme);
@@ -121,7 +120,7 @@ function renderGiftCardContent(idx: number): void {
   const iconFrame = document.getElementById('gc-icon-frame');
   if (iconFrame) iconFrame.style.borderColor = `${ribCol}77`;
 
-  const total = sceneCtrl?.giftCount ?? 0;
+  const total = data?.gifts.length ?? sceneCtrl?.giftCount ?? 0;
   setText(
     'gc-index-pill',
     `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`,
@@ -179,14 +178,15 @@ function renderGiftCardContent(idx: number): void {
 }
 
 function openGift(idx: number, faceCamera = false): void {
-  if (!sceneCtrl || !sceneCtrl.getGiftData(idx) || !giftModalEl || !giftCardEl) return;
+  const g = data?.gifts[idx] ?? sceneCtrl?.getGiftData(idx);
+  if (!g || !giftModalEl || !giftCardEl) return;
   const wasOpen = giftModalEl.classList.contains('is-open');
   activeGift = idx;
 
-  if (faceCamera) sceneCtrl.rotateToGift(idx);
+  if (faceCamera) sceneCtrl?.rotateToGift(idx);
 
   audio.playUnwrapChord();
-  sceneCtrl.spawnGiftBurst(idx, currentTheme);
+  sceneCtrl?.spawnGiftBurst(idx, currentTheme);
   renderGiftCardContent(idx);
   syncDockState();
 
@@ -202,7 +202,7 @@ function openGift(idx: number, faceCamera = false): void {
     return;
   }
 
-  const { dx, dy } = sceneCtrl.getGiftScreenOrigin(idx);
+  const { dx, dy } = sceneCtrl?.getGiftScreenOrigin(idx) ?? { dx: 0, dy: 140 };
   giftCardEl.style.setProperty('--origin-x', `${dx}px`);
   giftCardEl.style.setProperty('--origin-y', `${dy}px`);
   void giftCardEl.offsetWidth;
@@ -574,6 +574,7 @@ async function copyAiSnippet(mode: SnippetMode, cardEl: HTMLElement | null = nul
 async function handleExportPoster(ratio: PosterRatio): Promise<void> {
   if (!data || !sceneCtrl) return;
   closePosterMenu();
+  const { exportSocialPoster } = await import('./poster');
   const canvas = sceneCtrl.captureReadyCanvas();
   await exportSocialPoster({
     data,
@@ -623,15 +624,16 @@ function hydrateData(treeData: TreeData): void {
   applyTranslations();
 }
 
-function animate(): void {
+function animate(now = performance.now()): void {
   rafId = window.requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), 0.05);
-  const elapsed = clock.elapsedTime;
+  const dt = lastFrameMs > 0 ? Math.min((now - lastFrameMs) / 1000, 0.05) : 0.016;
+  lastFrameMs = now;
+  elapsedSec += dt;
   const effectiveHover = hoveredGift >= 0 ? hoveredGift : dockHoveredGift;
 
   sceneCtrl?.step({
     dt,
-    elapsed,
+    elapsed: elapsedSec,
     hidden: document.hidden,
     activeGift,
     effectiveHover,
@@ -643,8 +645,8 @@ function animate(): void {
   updateHoverTooltip();
 }
 
-function bindEvents(scene: YulelogScene): void {
-  window.addEventListener('resize', () => scene.applyCameraFraming());
+function bindDomEvents(): void {
+  window.addEventListener('resize', () => sceneCtrl?.applyCameraFraming());
 
   document.addEventListener('visibilitychange', () => {
     audio.handleVisibilityChange(document.hidden);
@@ -653,9 +655,9 @@ function bindEvents(scene: YulelogScene): void {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
       }
-    } else if (!rafId) {
-      clock.getDelta();
-      animate();
+    } else if (!rafId && sceneCtrl) {
+      lastFrameMs = performance.now();
+      animate(lastFrameMs);
     }
   });
 
@@ -740,6 +742,57 @@ function bindEvents(scene: YulelogScene): void {
     }
   });
 
+  // Private Poster Export Toggle (hidden by default; unlock via ?poster=1 or Shift+P)
+  const posterWrapEl = document.getElementById('poster-menu-wrap');
+  const params = new URLSearchParams(window.location.search);
+  if (posterWrapEl && params.get('poster') === '1') {
+    posterWrapEl.hidden = false;
+  }
+
+  document.getElementById('gc-close')?.addEventListener('click', closeGift);
+  document.getElementById('gc-prev')?.addEventListener('click', () => {
+    const count = data?.gifts.length ?? sceneCtrl?.giftCount ?? 0;
+    if (!count) return;
+    openGift((activeGift - 1 + count) % count, true);
+  });
+  document.getElementById('gc-next')?.addEventListener('click', () => {
+    const count = data?.gifts.length ?? sceneCtrl?.giftCount ?? 0;
+    if (!count) return;
+    openGift((activeGift + 1) % count, true);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (
+      e.shiftKey &&
+      (e.key === 'P' || e.key === 'p') &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      if (posterWrapEl) {
+        posterWrapEl.hidden = !posterWrapEl.hidden;
+        if (!posterWrapEl.hidden) togglePosterMenu();
+      }
+      return;
+    }
+    const count = data?.gifts.length ?? sceneCtrl?.giftCount ?? 0;
+    if (e.key === 'Escape') {
+      closePosterMenu();
+      setPreviewPopover(false);
+      closeGift();
+    } else if (activeGift >= 0 && count > 0) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        openGift((activeGift - 1 + count) % count, true);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        openGift((activeGift + 1) % count, true);
+      }
+    }
+  });
+}
+
+function bindSceneEvents(scene: YulelogScene): void {
   scene.domElement.addEventListener('pointermove', (e) => {
     const hit = scene.pickAtPointer(e.clientX, e.clientY);
     const nextHover = hit.kind === 'gift' ? hit.idx : -1;
@@ -786,74 +839,41 @@ function bindEvents(scene: YulelogScene): void {
       }
     }
   });
-
-  // Private Poster Export Toggle (hidden by default; unlock via ?poster=1 or Shift+P)
-  const posterWrapEl = document.getElementById('poster-menu-wrap');
-  const params = new URLSearchParams(window.location.search);
-  if (posterWrapEl && params.get('poster') === '1') {
-    posterWrapEl.hidden = false;
-  }
-
-  document.getElementById('gc-close')?.addEventListener('click', closeGift);
-  document.getElementById('gc-prev')?.addEventListener('click', () => {
-    const count = scene.giftCount;
-    if (!count) return;
-    openGift((activeGift - 1 + count) % count, true);
-  });
-  document.getElementById('gc-next')?.addEventListener('click', () => {
-    const count = scene.giftCount;
-    if (!count) return;
-    openGift((activeGift + 1) % count, true);
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (
-      e.shiftKey &&
-      (e.key === 'P' || e.key === 'p') &&
-      !e.metaKey &&
-      !e.ctrlKey &&
-      !e.altKey
-    ) {
-      if (posterWrapEl) {
-        posterWrapEl.hidden = !posterWrapEl.hidden;
-        if (!posterWrapEl.hidden) togglePosterMenu();
-      }
-      return;
-    }
-    if (e.key === 'Escape') {
-      closePosterMenu();
-      setPreviewPopover(false);
-      closeGift();
-    } else if (activeGift >= 0 && scene.giftCount > 0) {
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        openGift((activeGift - 1 + scene.giftCount) % scene.giftCount, true);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        openGift((activeGift + 1) % scene.giftCount, true);
-      }
-    }
-  });
 }
 
 async function boot(): Promise<void> {
   if (!hostEl) return;
+
+  // Start fetching tree data & 3D WebGL bundle in parallel immediately
+  const preloadHref = document.getElementById('preload-tree-data')?.getAttribute('href');
+  const dataPromise = loadTreeData(preloadHref || './data/tree-data.json');
+  const sceneModPromise = import('./scene');
+
   audio.onStateChange = updateSoundUi;
   setLanguage(lang);
   setTheme(currentTheme, false);
   audio.startBgm();
   updateSoundUi();
+  bindDomEvents();
 
+  // Hydrate UI as soon as lightweight JSON arrives (no waiting on Three.js)
+  const loaded = await dataPromise;
+  hydrateData(loaded.data);
+
+  // Mount & ignite 3D tree once Three.js + scene chunk finishes streaming
+  const { YulelogScene } = await sceneModPromise;
   sceneCtrl = new YulelogScene({
     hostEl,
     heroRightEl,
     prefersReducedMotion,
   });
-  bindEvents(sceneCtrl);
+  sceneCtrl.applyTheme(currentTheme);
+  bindSceneEvents(sceneCtrl);
+  sceneCtrl.buildLivingPineTree(loaded.data, effects);
+  applyEffectsUi();
 
-  const loaded = await loadTreeData('./data/tree-data.json');
-  hydrateData(loaded.data);
-  animate();
+  lastFrameMs = performance.now();
+  animate(lastFrameMs);
 }
 
 void boot();

@@ -102,8 +102,52 @@ interface FrondTransform {
   readonly outer: boolean;
 }
 
+interface SceneThemeColors {
+  readonly bottom: THREE.Color;
+  readonly mid: THREE.Color;
+  readonly top: THREE.Color;
+  readonly leafBase: THREE.Color;
+  readonly leafEmissive: THREE.Color;
+  readonly glint: THREE.Color;
+  readonly frost: THREE.Color;
+  readonly ribbon: THREE.Color;
+  readonly baubleA: THREE.Color;
+  readonly baubleB: THREE.Color;
+  readonly bokeh: THREE.Color;
+  readonly floor: THREE.Color;
+  readonly halo: THREE.Color;
+  readonly core: THREE.Color;
+}
+
+const sceneThemeCache = new Map<ThemeKey, SceneThemeColors>();
+
+function getSceneTheme(key: ThemeKey): SceneThemeColors {
+  const cached = sceneThemeCache.get(key);
+  if (cached) return cached;
+  const raw = THEMES[key];
+  const resolved: SceneThemeColors = {
+    bottom: new THREE.Color(raw.bottom),
+    mid: new THREE.Color(raw.mid),
+    top: new THREE.Color(raw.top),
+    leafBase: new THREE.Color(raw.leafBase),
+    leafEmissive: new THREE.Color(raw.leafEmissive),
+    glint: new THREE.Color(raw.glint),
+    frost: new THREE.Color(raw.frost),
+    ribbon: new THREE.Color(raw.ribbon),
+    baubleA: new THREE.Color(raw.baubleA),
+    baubleB: new THREE.Color(raw.baubleB),
+    bokeh: new THREE.Color(raw.bokeh),
+    floor: new THREE.Color(raw.floor),
+    halo: new THREE.Color(raw.halo),
+    core: new THREE.Color(raw.core),
+  };
+  sceneThemeCache.set(key, resolved);
+  return resolved;
+}
+
 const IGNITE_DURATION = 1.25;
-const NEEDLE_COUNT = 90_000;
+const DESKTOP_NEEDLE_COUNT = 90_000;
+const MOBILE_NEEDLE_COUNT = 45_000;
 
 function createSoftDiscTexture(
   inner = 'rgba(255,255,255,0.9)',
@@ -468,7 +512,7 @@ export class YulelogScene {
     this.igniteElapsed = this.prefersReducedMotion ? IGNITE_DURATION : 0;
 
     const rand = seededRandom(20261225);
-    const theme = THEMES[this.currentTheme];
+    const theme = getSceneTheme(this.currentTheme);
     const glowTex = createSoftDiscTexture();
     const shadowTex = createSoftDiscTexture('rgba(0,0,0,0.68)', 'rgba(0,0,0,0)');
 
@@ -631,13 +675,15 @@ export class YulelogScene {
     if (this.frondMesh.instanceColor) this.frondMesh.instanceColor.needsUpdate = true;
     this.treeRoot.add(this.frondMesh);
 
-    // 3. 90,000 Ultra-Fine Herringbone Pine Needles + Frost Crown Layer
-    const nPos = new Float32Array(NEEDLE_COUNT * 3);
-    const nHeight = new Float32Array(NEEDLE_COUNT);
-    const nRadial = new Float32Array(NEEDLE_COUNT);
-    const nSize = new Float32Array(NEEDLE_COUNT);
-    const nPhase = new Float32Array(NEEDLE_COUNT);
-    const nTip = new Float32Array(NEEDLE_COUNT);
+    // 3. Herringbone Pine Needles + Frost Crown Layer (responsive count for fast mobile startup)
+    const needleCount =
+      (window.innerWidth || 1280) <= 980 ? MOBILE_NEEDLE_COUNT : DESKTOP_NEEDLE_COUNT;
+    const nPos = new Float32Array(needleCount * 3);
+    const nHeight = new Float32Array(needleCount);
+    const nRadial = new Float32Array(needleCount);
+    const nSize = new Float32Array(needleCount);
+    const nPhase = new Float32Array(needleCount);
+    const nTip = new Float32Array(needleCount);
 
     const TIERS = 26;
     const glintPositions: number[] = [];
@@ -652,7 +698,7 @@ export class YulelogScene {
       const tierY = 0.46 + tierU * 4.58;
       const boughCount = Math.round(THREE.MathUtils.lerp(18, 8, tierU));
       const maxReach = THREE.MathUtils.lerp(2.3, 0.2, Math.pow(tierU, 0.87));
-      const tierNeedles = Math.round((NEEDLE_COUNT / TIERS) * THREE.MathUtils.lerp(1.58, 0.44, tierU));
+      const tierNeedles = Math.round((needleCount / TIERS) * THREE.MathUtils.lerp(1.58, 0.44, tierU));
 
       for (let b = 0; b < boughCount; b++) {
         const bAngle = (b / boughCount) * Math.PI * 2 + tier * 0.43 + (rand() - 0.5) * 0.11;
@@ -698,7 +744,7 @@ export class YulelogScene {
           frostHeights.push(THREE.MathUtils.clamp((fy - 0.36) / 4.78, 0, 1));
         }
 
-        for (let k = 0; k < perBough && ptr < NEEDLE_COUNT; k++) {
+        for (let k = 0; k < perBough && ptr < needleCount; k++) {
           const t = 0.14 + 0.86 * Math.pow(rand(), 0.72);
           const stemR = bLen * t;
           const stemY = tierY - droop * t * t;
@@ -729,7 +775,7 @@ export class YulelogScene {
       }
     }
 
-    while (ptr < NEEDLE_COUNT) {
+    while (ptr < needleCount) {
       const u = rand();
       const y = 0.5 + u * 4.56;
       const r = THREE.MathUtils.lerp(2.26, 0.18, Math.pow(u, 0.88)) * (0.94 + rand() * 0.09);
@@ -1197,7 +1243,7 @@ export class YulelogScene {
 
   public applyTheme(themeKey: ThemeKey): void {
     this.currentTheme = themeKey;
-    const t = THEMES[themeKey];
+    const t = getSceneTheme(themeKey);
 
     if (this.foliageUniforms) {
       this.foliageUniforms.uColBottom.value.copy(t.bottom);
@@ -1271,7 +1317,7 @@ export class YulelogScene {
   }
 
   public spawnFirework(origin?: THREE.Vector3, customColors?: readonly THREE.Color[]): void {
-    const theme = THEMES[this.currentTheme];
+    const theme = getSceneTheme(this.currentTheme);
     const center =
       origin ??
       new THREE.Vector3(
@@ -1328,7 +1374,7 @@ export class YulelogScene {
 
   public triggerStarPulse(): void {
     this.starPulse = 0.0;
-    const t = THEMES[this.currentTheme];
+    const t = getSceneTheme(this.currentTheme);
     this.spawnFirework(new THREE.Vector3(0, 5.45, 0.2), [
       t.top,
       t.halo,

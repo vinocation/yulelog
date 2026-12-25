@@ -5,6 +5,12 @@
   --faint: rgba(247, 242, 234, 0.42);
   --border: rgba(247, 242, 234, 0.11);
 
+  /* Zero-network native editorial font stacks (instant first paint worldwide & in CN) */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --font-serif-en: 'Iowan Old Style', 'Palatino Linotype', Palatino, Baskerville, Georgia, 'Songti SC', 'STSong', serif;
+  --font-serif-zh: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', Georgia, serif;
+  --font-mono: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, 'PingFang SC', monospace;
+
   /* Theme-unified tokens (default: Twin Gold) */
   --accent: #f4c553;
   --accent-strong: #ffe39a;
@@ -110,7 +116,7 @@ body {
     radial-gradient(ellipse 65% 55% at 74% 46%, var(--bg-glow-1) 0%, transparent 64%),
     radial-gradient(ellipse 55% 48% at 16% 22%, var(--bg-glow-2) 0%, transparent 62%);
   color: var(--ink);
-  font-family: 'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
   transition: background-image 360ms ease;
@@ -192,7 +198,7 @@ body {
 }
 
 .brand-text small {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.12em;
   color: var(--faint);
@@ -398,7 +404,7 @@ body {
   border-radius: 7px;
   display: grid;
   place-items: center;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   color: var(--accent-strong);
@@ -461,7 +467,7 @@ body {
   border-radius: 999px;
   border: 1px solid var(--accent-border);
   background: var(--accent-soft);
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.08em;
   color: var(--accent-strong);
@@ -477,7 +483,7 @@ body {
 }
 
 .hero-headline {
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  font-family: var(--font-serif-en);
   font-size: clamp(36px, 4.1vw, 52px);
   font-weight: 700;
   line-height: 1.08;
@@ -486,7 +492,7 @@ body {
 }
 
 body[data-lang="zh"] .hero-headline {
-  font-family: 'Noto Serif SC', 'Songti SC', 'Cormorant Garamond', serif;
+  font-family: var(--font-serif-zh);
   font-size: clamp(30px, 3.3vw, 42px);
   line-height: 1.24;
   letter-spacing: -0.01em;
@@ -538,7 +544,7 @@ body[data-lang="zh"] .hero-headline {
 }
 
 .stat-item strong {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 18px;
   font-weight: 600;
   color: var(--ink);
@@ -568,7 +574,7 @@ body[data-lang="zh"] .hero-headline {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
   color: var(--faint);
 }
@@ -595,7 +601,7 @@ body[data-lang="zh"] .hero-headline {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--faint);
 }
@@ -657,7 +663,7 @@ body[data-lang="zh"] .hero-headline {
 }
 
 .section-mini-title {
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.06em;
   color: var(--faint);
@@ -665,7 +671,7 @@ body[data-lang="zh"] .hero-headline {
 }
 
 .section-mini-meta {
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   color: var(--faint);
 }
@@ -707,7 +713,7 @@ body[data-lang="zh"] .hero-headline {
 }
 
 .dock-item .dock-mono {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-serif-en);
   font-size: 14px;
   font-weight: 700;
   color: var(--accent-strong);
@@ -837,7 +843,7 @@ body[data-lang="zh"] .hero-headline {
   flex-shrink: 0;
   width: 48px;
   text-align: center;
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 600;
   padding: 3px 3px;
@@ -974,7 +980,7 @@ body[data-lang="zh"] .hero-headline {
 
 .ap-code {
   margin-top: 10px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.6;
   color: rgba(247, 242, 234, 0.86);
@@ -1040,7 +1046,7 @@ body[data-lang="zh"] .hero-headline {
   border-radius: 9px;
   display: grid;
   place-items: center;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-serif-en);
   font-weight: 700;
   background: var(--accent-soft);
   color: var(--accent-strong);
@@ -1069,7 +1075,7 @@ body[data-lang="zh"] .hero-headline {
 }
 
 .ht-top span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
   color: var(--accent-strong);
   flex-shrink: 0;
@@ -1222,7 +1228,7 @@ body[data-lang="zh"] .hero-headline {
 }
 
 .gc-pill {
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.04em;
   padding: 3px 8px;
@@ -1302,7 +1308,7 @@ body[data-lang="zh"] .hero-headline {
 }
 
 .gc-name {
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  font-family: var(--font-serif-en);
   font-size: 23px;
   font-weight: 700;
   line-height: 1.15;
@@ -1310,12 +1316,12 @@ body[data-lang="zh"] .hero-headline {
 }
 
 body[data-lang="zh"] .gc-name {
-  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-family: var(--font-serif-zh);
   font-size: 20px;
 }
 
 .gc-tier {
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-family: var(--font-mono);
   font-size: 9.5px;
   padding: 2px 7px;
   border-radius: 6px;
@@ -1353,7 +1359,7 @@ body[data-lang="zh"] .gc-name {
 }
 
 .gc-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   padding: 3px 8px;
   border-radius: 6px;
@@ -1409,7 +1415,7 @@ body[data-lang="zh"] .gc-name {
   border-radius: 999px;
   border: 1px solid var(--accent-border);
   background: var(--accent-soft);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   color: var(--accent-strong);
@@ -1502,7 +1508,7 @@ body[data-lang="zh"] .gc-name {
   border-radius: 999px;
   background: rgba(14, 12, 22, 0.95);
   border: 1px solid var(--accent-border);
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--accent-strong);
   opacity: 0;
