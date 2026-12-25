@@ -96,13 +96,36 @@ body {
   transition: background-image 360ms ease;
 }
 
+/* Full-Viewport Seamless 3D WebGL Stage (Zero Rectangular Clipping) */
+.stage-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.canvas-host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .page-shell {
+  position: relative;
+  z-index: 10;
   height: 100vh;
   max-width: 1240px;
   margin: 0 auto;
   padding: 16px 28px 18px;
   display: flex;
   flex-direction: column;
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -120,6 +143,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 11px;
+  pointer-events: auto;
 }
 
 .brand-icon {
@@ -158,6 +182,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  pointer-events: auto;
 }
 
 /* Bilingual Segmented Pill */
@@ -206,6 +231,7 @@ body {
   color: var(--muted);
   font-size: 12px;
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
   transition: all 180ms ease;
 }
@@ -218,6 +244,73 @@ body {
 
 .nav-pill[aria-pressed="false"] {
   color: var(--faint);
+}
+
+.nav-pill-sound[data-audio-state="playing"] {
+  color: var(--accent-strong);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.nav-pill-sound[data-audio-state="waiting"] {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.sound-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  width: 12px;
+  justify-content: center;
+}
+
+.sound-eq i {
+  display: block;
+  width: 2.2px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+}
+
+.nav-pill-sound[data-audio-state="playing"] .sound-eq i:nth-child(1) {
+  animation: eqPulse 0.92s ease-in-out infinite alternate;
+}
+
+.nav-pill-sound[data-audio-state="playing"] .sound-eq i:nth-child(2) {
+  animation: eqPulse 0.68s ease-in-out 0.18s infinite alternate;
+}
+
+.nav-pill-sound[data-audio-state="playing"] .sound-eq i:nth-child(3) {
+  animation: eqPulse 0.84s ease-in-out 0.34s infinite alternate;
+}
+
+.nav-pill-sound[data-audio-state="waiting"] .sound-eq i {
+  opacity: 0.62;
+  animation: eqWait 1.8s ease-in-out infinite;
+}
+
+.nav-pill-sound[data-audio-state="waiting"] .sound-eq i:nth-child(2) {
+  height: 7px;
+  animation-delay: 0.25s;
+}
+
+.nav-pill-sound[data-audio-state="waiting"] .sound-eq i:nth-child(3) {
+  height: 5px;
+  animation-delay: 0.5s;
+}
+
+@keyframes eqPulse {
+  0% { height: 3px; opacity: 0.55; }
+  50% { height: 11px; opacity: 1; }
+  100% { height: 5px; opacity: 0.8; }
+}
+
+@keyframes eqWait {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.95; }
 }
 
 .nav-pill-accent {
@@ -332,6 +425,11 @@ body {
   justify-content: center;
   gap: 14px;
   position: relative;
+  pointer-events: none;
+}
+
+.hero-left > * {
+  pointer-events: auto;
 }
 
 .eyebrow-pill {
@@ -648,14 +746,15 @@ body[data-lang="zh"] .hero-headline {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 12px;
+  min-height: 58px;
+  padding: 10px 12px;
   border-radius: 13px;
   border: 1px solid var(--accent-border);
   background: rgba(14, 13, 22, 0.78);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition: transform 170ms ease, border-color 170ms ease, background-color 170ms ease, box-shadow 170ms ease;
+  transition: border-color 170ms ease, background-color 170ms ease, box-shadow 170ms ease;
 }
 
 .action-card-primary {
@@ -664,15 +763,15 @@ body[data-lang="zh"] .hero-headline {
 }
 
 .action-card:hover {
-  transform: translateY(-1.5px);
   border-color: var(--accent);
   background: var(--accent-soft);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 0 0 1px var(--accent-border), 0 10px 26px rgba(0, 0, 0, 0.42);
 }
 
 .action-card.is-copied {
   border-color: var(--accent);
   background: var(--accent-glow);
+  box-shadow: 0 0 0 1px var(--accent), 0 8px 22px var(--accent-soft);
 }
 
 .ac-icon {
@@ -698,6 +797,7 @@ body[data-lang="zh"] .hero-headline {
 .ac-body strong {
   font-size: 12.5px;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -708,42 +808,70 @@ body[data-lang="zh"] .hero-headline {
   font-size: 10.5px;
   line-height: 1.35;
   color: var(--muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ac-chip {
   flex-shrink: 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
+  width: 48px;
+  text-align: center;
+  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-size: 9px;
   font-weight: 600;
-  padding: 3px 6px;
+  padding: 3px 3px;
   border-radius: 6px;
   border: 1px solid var(--accent-border);
   color: var(--accent-strong);
   background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-/* Floating Preview Popover (Anchored cleanly below cards so it stays inside viewport) */
-.ai-preview-popover {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 10px);
-  z-index: 32;
-  padding: 12px 14px 14px;
-  border-radius: 15px;
-  background: rgba(11, 10, 19, 0.97);
-  border: 1px solid var(--accent-border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.82);
+.action-card.is-copied .ac-chip {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #090810;
 }
 
-.ai-preview-popover[hidden] {
+/* Centered Preview Modal (Never clips off-screen or overlaps left-column content) */
+.ai-preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.ai-preview-modal[hidden] {
   display: none;
+}
+
+.ai-preview-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 5, 11, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.ai-preview-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 92vw);
+  padding: 16px 18px 18px;
+  border-radius: 18px;
+  background: rgba(12, 11, 21, 0.98);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85), 0 0 36px var(--accent-soft);
+  animation: modalPopIn 220ms cubic-bezier(0.2, 1.08, 0.35, 1);
+}
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .ap-head {
@@ -836,71 +964,32 @@ body[data-lang="zh"] .hero-headline {
 }
 
 /* ==========================================================================
-   Right Column: Frameless Floating 3D Christmas Tree
+   Right Column: Open Sky Anchor over Seamless Full-Viewport 3D Tree
    ========================================================================== */
 .hero-right {
   height: 100%;
-  max-height: calc(100vh - 70px);
+  max-height: calc(100vh - 64px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.poster-stage {
-  position: relative;
-  width: 100%;
-  flex: 1;
-  min-height: 0;
-  max-height: 740px;
-  border-radius: 0;
-  overflow: visible;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-.canvas-host {
-  position: absolute;
-  inset: -14px -24px -6px;
-  z-index: 2;
-}
-
-.canvas-host canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.stage-hint {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
-  z-index: 5;
-  text-align: center;
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  color: rgba(247, 242, 234, 0.42);
+  justify-content: flex-end;
+  padding-bottom: 6px;
   pointer-events: none;
-  transition: opacity 250ms ease;
 }
 
-/* Live 3D-Projected Hover Tooltip */
+/* Live 3D-Projected Hover Tooltip (Anchored in Full-Viewport Stage Layer) */
 .hover-tip {
-  position: absolute;
-  z-index: 14;
+  position: fixed;
+  z-index: 26;
   transform: translate(-50%, -100%);
-  width: 236px;
+  width: 244px;
   padding: 10px 12px;
   border-radius: 13px;
   background: rgba(11, 10, 18, 0.94);
   border: 1px solid var(--accent-border);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 22px var(--accent-soft);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -975,54 +1064,123 @@ body[data-lang="zh"] .hero-headline {
   overflow: hidden;
 }
 
-/* Redesigned Editorial Floating Gift Showcase Card */
-.gift-card {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 10px;
-  z-index: 16;
-  padding: 18px 20px 16px;
-  border-radius: 20px;
-  background: linear-gradient(165deg, rgba(16, 15, 26, 0.94) 0%, rgba(9, 8, 15, 0.97) 100%);
-  border: 1px solid var(--accent-border);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.82),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 0 36px var(--accent-soft);
-  overflow: hidden;
-  opacity: 0;
+/* Centered Viewport Gift Unboxing Modal (Origin-Anchored Pop-out from 3D Gift Cube) */
+.gift-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  display: grid;
+  place-items: center;
+  padding: 28px 20px;
   pointer-events: none;
-  transform: translateY(18px) scale(0.97);
-  transition: opacity 260ms ease, transform 280ms cubic-bezier(0.18, 0.89, 0.32, 1.08);
 }
 
-.gift-card.is-open {
+.gift-modal.is-open {
+  pointer-events: auto;
+}
+
+.gift-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(16, 13, 28, 0.44) 0%, rgba(4, 3, 9, 0.76) 100%);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.gift-modal.is-open .gift-modal-backdrop {
+  opacity: 1;
+}
+
+.gift-card {
+  position: relative;
+  z-index: 2;
+  width: min(500px, 92vw);
+  padding: 26px 24px 20px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(18, 16, 30, 0.96) 0%, rgba(9, 8, 16, 0.98) 100%);
+  border: 1px solid var(--accent-border);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.86),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 0 48px var(--accent-soft);
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--origin-x, 0px), var(--origin-y, 180px), 0) scale(0.14) rotate(-5deg);
+  transition:
+    opacity 240ms ease 0ms,
+    transform 340ms cubic-bezier(0.32, 0, 0.67, 0) 0ms;
+  will-change: transform, opacity;
+}
+
+.gift-modal.is-open .gift-card {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  transition:
+    opacity 280ms ease 85ms,
+    transform 460ms cubic-bezier(0.2, 1.16, 0.34, 1) 85ms;
+}
+
+.gift-card.is-switching {
+  animation: giftSwitchPulse 280ms cubic-bezier(0.22, 1.12, 0.36, 1);
+}
+
+@keyframes giftSwitchPulse {
+  0% { transform: scale(0.95) translateY(8px); opacity: 0.72; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Luxury Ribbon Bow Crest perched atop the popped-out gift card */
+.gc-bow-crest {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: 126px;
+  height: 48px;
+  transform: translateX(-50%) scale(0.4) translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+  transition:
+    transform 480ms cubic-bezier(0.22, 1.32, 0.36, 1) 90ms,
+    opacity 260ms ease 60ms;
+}
+
+.gift-modal.is-open .gc-bow-crest {
+  transform: translateX(-50%) scale(1) translateY(0);
+  opacity: 1;
+}
+
+.gc-bow-crest svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .gc-aura {
   position: absolute;
-  top: -54px;
-  left: -36px;
-  width: 220px;
-  height: 160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-  opacity: 0.55;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 170px;
+  border-radius: 22px 0 50% 0;
+  background: radial-gradient(circle at 18% 12%, var(--accent-glow) 0%, transparent 72%);
+  opacity: 0.62;
   pointer-events: none;
 }
 
 .gc-ribbon {
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 16px;
+  right: 16px;
   height: 3px;
+  border-radius: 0 0 4px 4px;
   background: var(--accent);
 }
 
@@ -1243,24 +1401,22 @@ body[data-lang="zh"] .gc-name {
   color: #ffffff;
 }
 
-/* Self-Explanatory Milestone Bar directly beneath Poster Stage */
-.milestone-bar {
+/* Minimal 4-Effect Independent Toggle Bar */
+.effect-bar {
   flex-shrink: 0;
-  width: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: rgba(11, 10, 19, 0.62);
+  border: 1px solid rgba(247, 242, 234, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: auto;
 }
 
-.ms-label {
-  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: var(--faint);
-}
-
-.ms-pills {
+.fx-pills {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1268,27 +1424,27 @@ body[data-lang="zh"] .gc-name {
   gap: 6px;
 }
 
-.ms-pill {
+.fx-pill {
   height: 28px;
-  padding: 0 10px;
+  padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--muted);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--faint);
   font-size: 11.5px;
   font-weight: 500;
   cursor: pointer;
   transition: all 180ms ease;
 }
 
-.ms-pill:hover {
+.fx-pill:hover {
   color: var(--ink);
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
-.ms-pill.is-active {
-  color: var(--ink);
-  border-color: var(--accent);
+.fx-pill.is-active {
+  color: var(--accent-strong);
+  border-color: var(--accent-border);
   background: var(--accent-soft);
 }
 
@@ -1345,13 +1501,9 @@ body[data-lang="zh"] .gc-name {
   }
   .hero-right {
     height: auto;
+    min-height: 460px;
     max-height: none;
     order: -1;
-  }
-  .poster-stage {
-    width: 100%;
-    max-width: 440px;
-    aspect-ratio: 9 / 12.6;
   }
   .gift-dock {
     grid-template-columns: repeat(5, minmax(0, 1fr));

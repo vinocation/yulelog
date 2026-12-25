@@ -53,19 +53,21 @@ For any approved gift in `data/tree-data.json` that does not yet have an `"icon"
 
 ### Step 4 — Launch & Export Social Posters
 
-1. Start a local static preview server:
+1. Start the local Vite + TypeScript dev server:
    ```bash
-   python3 -m http.server 8080
+   npm install
+   npm run dev
    ```
-   Direct the user to `http://localhost:8080/` where they can:
-   - Toggle `中 / EN` language and switch between 4 luxury pine themes (`Rose Quartz`, `Ice Galaxy`, `Twin Gold`, `Emerald Fir`) with live theme-synced favicon
-   - Hover or click the icon gift cubes or the 10-project Gift Dock to rotate the tree, unwrap lids, and read stories
-   - Preview milestone effects (`Start` → `3 Snow` → `5 Lights` → `7 Halo` → `10 Fireworks`)
-   - Export high-res social posters (`3:4` for Xiaohongshu / Instagram / Threads / X, or `9:16` for Douyin / Stories) with real project icon medals
+   Direct the user to the local Vite URL (default `http://localhost:5173/`) where they can:
+   - Toggle `中 / EN` language and switch between 4 luxury pine themes (`Twin Gold`, `Rose Quartz`, `Ice Galaxy`, `Emerald Fir`) with live theme-synced Campfire Yule Logs favicon
+   - Hover or click the icon gift cubes or the 10-project Gift Dock to rotate the tree, unwrap lids, and read stories (`← / →` keyboard navigation)
+   - Toggle the 4 independent visual effects (`Snow`, `Lights`, `Halo`, `Fireworks`) and click the crystal star topper for the starlight cascade easter egg
+   - Unlock private social poster export via `?poster=1` or `Shift + P` to save `3:4` (Xiaohongshu / Instagram / Threads / X) or `9:16` (Douyin / Stories) PNGs with real project icon medals
 2. Optionally run the matching terminal TUI easter egg:
    ```bash
    python3 tui/tree_tui.py
    ```
+3. Optionally publish to **GitHub Pages** using the bundled `.github/workflows/pages.yml` workflow (`Settings → Pages → Source: GitHub Actions`).
 
 ## Privacy Redlines
 

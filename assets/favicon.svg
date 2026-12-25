@@ -1,24 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="28%" r="54%">
-      <stop offset="0%" stop-color="#f4c553" stop-opacity="0.34"/>
+    <radialGradient id="hearthGlow" cx="50%" cy="32%" r="54%">
+      <stop offset="0%" stop-color="#f4c553" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#f4c553" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="pine" x1="32" y1="18" x2="32" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fff4d1"/>
+    <linearGradient id="flameGrad" x1="32" y1="9" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff6d6"/>
       <stop offset="55%" stop-color="#f4c553"/>
-      <stop offset="100%" stop-color="#cfa03e"/>
+      <stop offset="100%" stop-color="#e07a3d"/>
+    </linearGradient>
+    <linearGradient id="logGrad" x1="32" y1="30" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe7ad"/>
+      <stop offset="100%" stop-color="#c9963b"/>
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="15" fill="#090811"/>
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="#f4c553" stroke-opacity="0.36" stroke-width="1.5"/>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#glow)"/>
-  <!-- 4-Point Cinema Starburst -->
-  <path d="M32 7.5L34.3 13.7L40.5 16L34.3 18.3L32 24.5L29.7 18.3L23.5 16L29.7 13.7Z" fill="#fff4d1"/>
-  <!-- Three Razor-Crisp Herringbone Pine Tiers -->
-  <path d="M22.5 30.5L32 23.2L41.5 30.5" stroke="url(#pine)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M17.5 40.5L32 30.2L46.5 40.5" stroke="url(#pine)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M12.5 50.5L32 37.8L51.5 50.5" stroke="url(#pine)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Grounded Trunk Spark -->
-  <path d="M32 48.5V54.5" stroke="#f4c553" stroke-opacity="0.88" stroke-width="3.4" stroke-linecap="round"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="#f4c553" stroke-opacity="0.38" stroke-width="1.5"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#hearthGlow)"/>
+  <!-- Cozy Campfire Flame above stacked Yule logs -->
+  <path d="M32 9.5C35.8 14.8 40.2 18.7 40.2 24.4C40.2 29.1 36.6 32.5 32 32.5C27.4 32.5 23.8 29.1 23.8 24.4C23.8 20.8 26.2 17.8 28.4 15.2C28.8 17.5 30.2 18.6 31.1 18.6C31.7 15.4 31.5 12.2 32 9.5Z" fill="url(#flameGrad)"/>
+  <path d="M32 20.5C33.9 22.8 35.4 24.6 35.4 27C35.4 29 33.9 30.5 32 30.5C30.1 30.5 28.6 29 28.6 27C28.6 24.6 30.1 22.8 32 20.5Z" fill="#fffaf0"/>
+  <!-- Stacked Yule Logs Pyramid (3 logs with growth rings + campfire bed line) -->
+  <circle cx="32" cy="39.5" r="5.2" stroke="url(#logGrad)" stroke-width="2.6" fill="#090811"/>
+  <circle cx="32" cy="39.5" r="1.4" fill="#ffe7ad"/>
+  <circle cx="23.4" cy="48.5" r="5.4" stroke="url(#logGrad)" stroke-width="2.6" fill="#090811"/>
+  <circle cx="23.4" cy="48.5" r="1.4" fill="#ffe7ad"/>
+  <circle cx="40.6" cy="48.5" r="5.4" stroke="url(#logGrad)" stroke-width="2.6" fill="#090811"/>
+  <circle cx="40.6" cy="48.5" r="1.4" fill="#ffe7ad"/>
+  <!-- Crossed Campfire Side Logs -->
+  <path d="M13.5 52.8L18.2 50.6M50.5 52.8L45.8 50.6" stroke="#f4c553" stroke-opacity="0.72" stroke-width="2.6" stroke-linecap="round"/>
 </svg>

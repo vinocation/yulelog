@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a visual glitch, WebGL issue, scanner bug, or TUI crash
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - 3D Web Scene (index.html / WebGL)
+        - Local Scanner (scripts/scan.py)
+        - Agent Skill (skills/yulelog/SKILL.md)
+        - Terminal TUI (tui/tree_tui.py)
+        - GitHub Pages / Deployment
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: e.g. macOS 15, Chrome 132, Python 3.12
+    validations:
+      required: true

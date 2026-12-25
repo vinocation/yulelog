@@ -3,53 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yulelog — Turn Your Year of AI Logs into a Living 3D Christmas Tree</title>
-  <meta name="description" content="Yulelog: copy one Prompt or Agent Skill to turn your local 2026 AI logs and creations into a 58,000-needle 3D Christmas tree with icon gift cubes and social posters." />
+  <title>Yulelog (Your Log) — Turn Your Year of AI Logs into a Living 3D Christmas Tree</title>
+  <meta name="description" content="Yulelog (Your Log): the winter hearth log & your yearly AI log. Copy one Prompt or Agent Skill to turn your local 2026 AI logs and creations into a 3D Christmas tree with icon gift cubes." />
 
-  <!-- Tab Favicon (dynamically theme-synced in JS) -->
+  <!-- Tab Favicon (dynamically theme-synced stacked campfire logs in JS) -->
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="apple-touch-icon" href="./assets/favicon.svg" />
 
   <!-- Open Graph & Social Card Metadata (X / Threads / IG / Xiaohongshu / Douyin) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Yulelog — Turn Your Year of AI Logs into a Living 3D Christmas Tree" />
-  <meta property="og:description" content="Copy one Prompt or Agent Skill to turn your 2026 AI logs & projects into an interactive 3D pine tree and social-ready posters." />
+  <meta property="og:title" content="Yulelog · Your Log — Turn Your Year of AI Logs into a Living 3D Christmas Tree" />
+  <meta property="og:description" content="Yulelog (Your Log): copy one Prompt or Agent Skill to stack your 2026 AI logs & projects into an interactive 3D Christmas tree." />
   <meta property="og:image" content="./assets/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Yulelog — Open Agent Skill & Prompt" />
-  <meta name="twitter:description" content="Turn your 2026 AI logs into a 58,000-needle optical 3D Christmas tree in 3 minutes." />
+  <meta name="twitter:title" content="Yulelog · Your Log — Open Agent Skill & Prompt" />
+  <meta name="twitter:description" content="Turn your 2026 AI logs into an optical 3D Christmas tree in 3 minutes." />
   <meta name="twitter:image" content="./assets/og-preview.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./src/flagship.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body data-theme="twin-gold" data-lang="zh">
+  <!-- Full-Viewport Seamless 3D WebGL Stage (Zero Rectangular Clipping Borders) -->
+  <div id="stage-layer" class="stage-layer">
+    <div id="canvas-host" class="canvas-host"></div>
+    <!-- Live 3D-Projected Hover Tooltip over Icon Gift Cubes -->
+    <div id="hover-tip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
+  </div>
+
   <div class="page-shell">
     <!-- Minimal Top Brand Line -->
     <header class="site-nav">
       <div class="brand-lockup">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
-            <path d="M32 6.5L34.5 13.5L41.5 16L34.5 18.5L32 25.5L29.5 18.5L22.5 16L29.5 13.5Z" fill="currentColor"/>
-            <path d="M22 31L32 23.5L42 31" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M16.5 41.5L32 30.5L47.5 41.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M11.5 52L32 38.5L52.5 52" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M32 49.5V56.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-opacity="0.85"/>
+          <!-- Stacked Campfire Yule Logs + Cozy Flame -->
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M32 9.5C36 15 40.5 19 40.5 24.6C40.5 29.4 36.8 32.8 32 32.8C27.2 32.8 23.5 29.4 23.5 24.6C23.5 20.9 26 17.8 28.3 15.1C28.8 17.6 30.2 18.8 31.1 18.8C31.7 15.5 31.5 12.2 32 9.5Z" fill="currentColor"/>
+            <path d="M32 21C33.8 23.1 35.1 24.8 35.1 27C35.1 28.8 33.7 30.2 32 30.2C30.3 30.2 28.9 28.8 28.9 27C28.9 24.8 30.2 23.1 32 21Z" fill="#0b0a12" fill-opacity="0.52"/>
+            <circle cx="32" cy="40" r="5.2" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="32" cy="40" r="1.4" fill="currentColor"/>
+            <circle cx="23.2" cy="49.2" r="5.4" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="23.2" cy="49.2" r="1.4" fill="currentColor"/>
+            <circle cx="40.8" cy="49.2" r="5.4" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="40.8" cy="49.2" r="1.4" fill="currentColor"/>
+            <path d="M13 53.5L17.8 51.3M51 53.5L46.2 51.3" stroke="currentColor" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="brand-text">
           <strong id="brand-title">Yulelog</strong>
-          <small id="brand-sub">用星光封存这一年的 AI 造物</small>
+          <small id="brand-sub">Yulelog · Your Log — 圣诞原木，也是你的年度日志</small>
         </span>
       </div>
 
@@ -60,15 +63,23 @@
           <button class="lang-btn" data-lang="en" type="button" aria-pressed="false">EN</button>
         </div>
 
-        <!-- Honest Interactive Chime Toggle -->
-        <button id="btn-sound" class="nav-pill" type="button" aria-pressed="true" title="切换八音盒交互音效">
-          <svg id="sound-icon-on" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <!-- Music-Box BGM & SFX Toggle with Live Equalizer Indicator -->
+        <button id="btn-sound" class="nav-pill nav-pill-sound" type="button" aria-pressed="true" data-audio-state="waiting" title="切换圣诞八音盒背景音乐与音效">
+          <span class="sound-eq" id="sound-eq" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
           <svg id="sound-icon-off" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-          <span id="sound-label">音效开</span>
+          <span id="sound-label">点击奏乐</span>
         </button>
 
-        <!-- Social Poster Export Menu (3:4 & 9:16) -->
-        <div class="poster-menu-wrap">
+        <!-- GitHub Repository Link -->
+        <a class="nav-pill nav-pill-github" href="https://github.com/vinocation/yulelog" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+
+        <!-- Private-Only Poster Export Menu (Hidden from public UI; unlock via ?poster=1 or Shift+P) -->
+        <div id="poster-menu-wrap" class="poster-menu-wrap" hidden>
           <button id="btn-poster" class="nav-pill nav-pill-accent" type="button" aria-haspopup="menu" aria-expanded="false">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span id="poster-label">保存海报</span>
@@ -93,13 +104,13 @@
       </div>
     </header>
 
-    <!-- Single-Viewport Split Layout: Left Promo & Controls | Right Cinema 3D Tree -->
+    <!-- Single-Viewport Split Layout Floating Over Seamless Fullscreen 3D Canvas -->
     <main class="hero-grid">
       <!-- Left Column -->
       <section class="hero-left">
         <div class="eyebrow-pill">
           <span class="eyebrow-dot"></span>
-          <span id="hero-kicker">2026 YULELOG · 开源 AGENT SKILL &amp; PROMPT</span>
+          <span id="hero-kicker">2026 YULELOG · YOUR LOG · 开源 AGENT SKILL &amp; PROMPT</span>
         </div>
 
         <h1 class="hero-headline" id="hero-headline">
@@ -108,58 +119,8 @@
         </h1>
 
         <p class="hero-desc" id="hero-desc">
-          复制下方 Prompt 或 Agent Skill，100% 本地扫描你这一年的 AI 对话与代码作品，生成专属 3D 圣诞树与树下图标礼盒。
+          Yulelog 既是冬夜取暖的「圣诞原木」，也是「Your Log」你的年度日志——100% 本地扫描你这一年的 AI 对话与代码作品，3 分钟生成专属 3D 圣诞树与树下图标礼盒。
         </p>
-
-        <!-- Primary Action Zone: Dual Compact Copy Cards + Default-Collapsed Preview -->
-        <div class="make-yours">
-          <div class="section-mini-head">
-            <span id="make-yours-title" class="section-mini-title">立即生成你的同款 · Make Yours</span>
-            <button id="btn-preview-ai" class="preview-toggle" type="button" aria-expanded="false" aria-controls="ai-preview-popover">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span id="preview-toggle-label">预览内容</span>
-            </button>
-          </div>
-
-          <div class="action-cards">
-            <button class="action-card action-card-primary" id="card-copy-prompt" data-copy="prompt" type="button">
-              <span class="ac-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
-              </span>
-              <span class="ac-body">
-                <strong id="card-prompt-title">复制 AI Prompt</strong>
-                <small id="card-prompt-sub">粘贴给 Claude / Codex / Cindy</small>
-              </span>
-              <span class="ac-chip" id="card-prompt-chip">EN</span>
-            </button>
-
-            <button class="action-card" id="card-copy-skill" data-copy="skill" type="button">
-              <span class="ac-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-              </span>
-              <span class="ac-body">
-                <strong id="card-skill-title">复制 Agent Skill</strong>
-                <small id="card-skill-sub">安装一次，随时一句话更新树</small>
-              </span>
-              <span class="ac-chip" id="card-skill-chip">CLI</span>
-            </button>
-          </div>
-
-          <!-- Default-Collapsed Preview Popover -->
-          <div id="ai-preview-popover" class="ai-preview-popover" role="dialog" aria-label="Preview Prompt and Skill" aria-hidden="true" hidden>
-            <div class="ap-head">
-              <div class="ap-tabs" role="tablist">
-                <button class="ap-tab is-active" data-preview="prompt" type="button" role="tab" aria-selected="true">AI Prompt (EN)</button>
-                <button class="ap-tab" data-preview="skill" type="button" role="tab" aria-selected="false">Agent Skill (EN)</button>
-              </div>
-              <div class="ap-actions">
-                <button id="ap-copy-btn" class="ap-copy" type="button">复制</button>
-                <button id="ap-close-btn" class="ap-close" type="button" aria-label="Close preview">&times;</button>
-              </div>
-            </div>
-            <pre id="ai-preview-code" class="ap-code"></pre>
-          </div>
-        </div>
 
         <!-- 4 Cohesive Tree Themes -->
         <div class="theme-pills" role="group" aria-label="Tree visual style">
@@ -211,7 +172,7 @@
           <div id="partner-strip" class="partner-strip"></div>
         </div>
 
-        <!-- 10-Project Icon Gift Dock (Synced with 3D Tree Cubes) -->
+        <!-- 10-Project Icon Gift Dock (Theme-Unified & Synced with 3D Tree Cubes) -->
         <div class="dock-section">
           <div class="section-mini-head">
             <span id="dock-label" class="section-mini-title">树下 10 件示例礼盒 · 点击定位拆箱</span>
@@ -219,83 +180,139 @@
           </div>
           <div id="gift-dock" class="gift-dock" role="list" aria-label="Sample project gifts"></div>
         </div>
+
+        <!-- Primary Action Zone: Anchored at Bottom of Left Column -->
+        <div class="make-yours">
+          <div class="section-mini-head">
+            <span id="make-yours-title" class="section-mini-title">立即生成你的同款 · Make Yours</span>
+            <button id="btn-preview-ai" class="preview-toggle" type="button" aria-expanded="false" aria-controls="ai-preview-modal">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="preview-toggle-label">预览内容</span>
+            </button>
+          </div>
+
+          <div class="action-cards">
+            <button class="action-card action-card-primary" id="card-copy-prompt" data-copy="prompt" type="button">
+              <span class="ac-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+              </span>
+              <span class="ac-body">
+                <strong id="card-prompt-title">复制 AI Prompt</strong>
+                <small id="card-prompt-sub">发给 Claude / Codex / Cindy</small>
+              </span>
+              <span class="ac-chip" id="card-prompt-chip">EN</span>
+            </button>
+
+            <button class="action-card" id="card-copy-skill" data-copy="skill" type="button">
+              <span class="ac-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </span>
+              <span class="ac-body">
+                <strong id="card-skill-title">复制 Agent Skill</strong>
+                <small id="card-skill-sub">安装一次，随时更新树</small>
+              </span>
+              <span class="ac-chip" id="card-skill-chip">CLI</span>
+            </button>
+          </div>
+        </div>
       </section>
 
-      <!-- Right Column: Frameless Floating 3D Christmas Tree -->
-      <section class="hero-right">
-        <div class="poster-stage" id="poster-stage">
-          <div id="canvas-host" class="canvas-host"></div>
-
-          <!-- Live 3D-Projected Hover Tooltip over Icon Gift Cubes -->
-          <div id="hover-tip" class="hover-tip" role="tooltip" aria-hidden="true"></div>
-
-          <div id="stage-hint" class="stage-hint">点击树顶星触发流光 · 悬停礼盒预览 · 点击拆箱</div>
-
-          <!-- Redesigned Editorial Floating Gift Showcase Card -->
-          <article id="gift-card" class="gift-card" aria-hidden="true">
-            <div id="gc-aura" class="gc-aura" aria-hidden="true"></div>
-            <div id="gc-ribbon" class="gc-ribbon"></div>
-            <div class="gc-top-bar">
-              <div class="gc-meta-pills">
-                <span id="gc-index-pill" class="gc-pill gc-pill-accent">01 / 10</span>
-                <span id="gc-date-pill" class="gc-pill">2026-12</span>
-                <span id="gc-commits-pill" class="gc-pill">38 commits</span>
-              </div>
-              <button id="gc-close" class="gc-close" type="button" aria-label="Close">&times;</button>
-            </div>
-
-            <div class="gc-hero-row">
-              <div id="gc-icon-frame" class="gc-icon-frame">
-                <img id="gc-icon" class="gc-icon" alt="" />
-              </div>
-              <div class="gc-headings">
-                <div class="gc-title-line">
-                  <h3 id="gc-name" class="gc-name">Midnight Prompt</h3>
-                  <span id="gc-tier" class="gc-tier">Flagship</span>
-                </div>
-                <p id="gc-tagline" class="gc-tagline"></p>
-              </div>
-            </div>
-
-            <p id="gc-story" class="gc-story"></p>
-
-            <div id="gc-tags" class="gc-tags"></div>
-
-            <div class="gc-foot">
-              <div class="gc-nav-group">
-                <button id="gc-prev" class="gc-nav-btn" type="button" aria-label="Previous gift">
-                  <span>&larr;</span>
-                  <span id="gc-prev-label">上一个</span>
-                </button>
-                <button id="gc-next" class="gc-nav-btn" type="button" aria-label="Next gift">
-                  <span id="gc-next-label">下一个</span>
-                  <span>&rarr;</span>
-                </button>
-              </div>
-              <a id="gc-link" class="gc-link-btn" href="#" target="_blank" rel="noopener noreferrer">
-                <span>GitHub</span>
-                <span aria-hidden="true">&nearr;</span>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Milestone Effect Bar -->
-        <div class="milestone-bar" role="group" aria-label="Tree milestone effects">
-          <span id="ms-label" class="ms-label" title="Milestones unlock as you ship more creations">里程碑特效 · 按作品数解锁</span>
-          <div class="ms-pills">
-            <button class="ms-pill" data-level="0" type="button" aria-pressed="false" data-i18n-ms="0">起点</button>
-            <button class="ms-pill" data-level="1" type="button" aria-pressed="false" data-i18n-ms="1">3件 飘雪</button>
-            <button class="ms-pill" data-level="2" type="button" aria-pressed="false" data-i18n-ms="2">5件 彩灯</button>
-            <button class="ms-pill" data-level="3" type="button" aria-pressed="false" data-i18n-ms="3">7件 星环</button>
-            <button class="ms-pill is-active" data-level="4" type="button" aria-pressed="true" data-i18n-ms="4">10件 烟花</button>
+      <!-- Right Column: Open Sky Anchor for Seamless 3D Tree + Clean 4 Independent Effect Toggles -->
+      <section class="hero-right" id="hero-right">
+        <div class="effect-bar" role="group" aria-label="Visual effects">
+          <div class="fx-pills">
+            <button class="fx-pill is-active" data-effect="snow" type="button" aria-pressed="true" data-i18n-fx="snow">飘雪</button>
+            <button class="fx-pill is-active" data-effect="lights" type="button" aria-pressed="true" data-i18n-fx="lights">彩灯</button>
+            <button class="fx-pill is-active" data-effect="halo" type="button" aria-pressed="true" data-i18n-fx="halo">星环</button>
+            <button class="fx-pill is-active" data-effect="fireworks" type="button" aria-pressed="true" data-i18n-fx="fireworks">烟花</button>
           </div>
         </div>
       </section>
     </main>
   </div>
 
+  <!-- Centered Viewport Gift Unboxing Modal (Origin-Anchored Pop-out from 3D Gift Cube) -->
+  <div id="gift-modal" class="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gc-name" aria-hidden="true">
+    <div id="gift-modal-backdrop" class="gift-modal-backdrop"></div>
+    <article id="gift-card" class="gift-card">
+      <!-- Luxury Unwrapped Ribbon Bow Crest -->
+      <div id="gc-bow-crest" class="gc-bow-crest" aria-hidden="true">
+        <svg viewBox="0 0 140 52" fill="none">
+          <path class="bow-tail-l" d="M64 28C50 32 34 38 18 46L26 35L14 31C32 28 49 26 64 24Z" fill="var(--gift-ribbon, var(--accent))" fill-opacity="0.72"/>
+          <path class="bow-tail-r" d="M76 28C90 32 106 38 122 46L114 35L126 31C108 28 91 26 76 24Z" fill="var(--gift-ribbon, var(--accent))" fill-opacity="0.72"/>
+          <path class="bow-loop-l" d="M66 25C52 10 30 6 24 16C19 24 31 32 50 29C57 28 62 27 66 25Z" fill="var(--gift-ribbon, var(--accent))" stroke="#fff8e6" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path class="bow-loop-r" d="M74 25C88 10 110 6 116 16C121 24 109 32 90 29C83 28 78 27 74 25Z" fill="var(--gift-ribbon, var(--accent))" stroke="#fff8e6" stroke-opacity="0.45" stroke-width="1.2"/>
+          <rect x="61" y="18" width="18" height="15" rx="6" fill="var(--gift-ribbon, var(--accent))" stroke="#fff8e6" stroke-opacity="0.65" stroke-width="1.4"/>
+          <circle cx="70" cy="25.5" r="2.6" fill="#fffaf0" fill-opacity="0.8"/>
+        </svg>
+      </div>
+
+      <div id="gc-aura" class="gc-aura" aria-hidden="true"></div>
+      <div id="gc-ribbon" class="gc-ribbon"></div>
+      <div class="gc-top-bar">
+        <div class="gc-meta-pills">
+          <span id="gc-index-pill" class="gc-pill gc-pill-accent">01 / 10</span>
+          <span id="gc-date-pill" class="gc-pill">2026-12</span>
+          <span id="gc-commits-pill" class="gc-pill">38 commits</span>
+        </div>
+        <button id="gc-close" class="gc-close" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="gc-hero-row">
+        <div id="gc-icon-frame" class="gc-icon-frame">
+          <img id="gc-icon" class="gc-icon" alt="" />
+        </div>
+        <div class="gc-headings">
+          <div class="gc-title-line">
+            <h3 id="gc-name" class="gc-name">Midnight Prompt</h3>
+            <span id="gc-tier" class="gc-tier">Flagship</span>
+          </div>
+          <p id="gc-tagline" class="gc-tagline"></p>
+        </div>
+      </div>
+
+      <p id="gc-story" class="gc-story"></p>
+
+      <div id="gc-tags" class="gc-tags"></div>
+
+      <div class="gc-foot">
+        <div class="gc-nav-group">
+          <button id="gc-prev" class="gc-nav-btn" type="button" aria-label="Previous gift">
+            <span>&larr;</span>
+            <span id="gc-prev-label">上一个</span>
+          </button>
+          <button id="gc-next" class="gc-nav-btn" type="button" aria-label="Next gift">
+            <span id="gc-next-label">下一个</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+        <a id="gc-link" class="gc-link-btn" href="#" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <!-- Centered Preview Modal for Prompt & Agent Skill -->
+  <div id="ai-preview-modal" class="ai-preview-modal" role="dialog" aria-modal="true" aria-label="Preview Prompt and Skill" aria-hidden="true" hidden>
+    <div id="ai-preview-backdrop" class="ai-preview-backdrop"></div>
+    <div class="ai-preview-dialog">
+      <div class="ap-head">
+        <div class="ap-tabs" role="tablist">
+          <button class="ap-tab is-active" data-preview="prompt" type="button" role="tab" aria-selected="true">AI Prompt (EN)</button>
+          <button class="ap-tab" data-preview="skill" type="button" role="tab" aria-selected="false">Agent Skill (EN)</button>
+        </div>
+        <div class="ap-actions">
+          <button id="ap-copy-btn" class="ap-copy" type="button">复制</button>
+          <button id="ap-close-btn" class="ap-close" type="button" aria-label="Close preview">&times;</button>
+        </div>
+      </div>
+      <pre id="ai-preview-code" class="ap-code"></pre>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./src/flagship.js"></script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

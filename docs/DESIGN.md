@@ -3,7 +3,7 @@
 > Evolved from Google Stitch Project `2751140101554285063` into **Yulelog**, a single-page flagship WebGL experience.
 
 ## Overview
-Nordic Winter Atelier meets optical starburst jewelry — atmospheric dark surfaces, theme-cohesive ambient glows, bilingual editorial serif typography, and crisp monospace telemetry. Every surface stays quiet and gallery-like so the 58,000-needle living Christmas tree and its icon gift cubes command the room.
+Nordic Winter Atelier meets optical starburst jewelry — atmospheric dark surfaces, theme-cohesive ambient glows, bilingual editorial serif typography, and crisp monospace telemetry. Every surface stays quiet and gallery-like so the 90,000-needle + 30-tier instanced sprig living Christmas tree and its icon gift cubes command the room.
 
 ## Theme Palettes (Unified Surface & Stage Accent)
 - **Twin Gold** (default): `--accent: #f4c553`, warm pine & brushed brass (`#154731 → #d4a546 → #fff1c7`)
@@ -24,7 +24,7 @@ Nordic Winter Atelier meets optical starburst jewelry — atmospheric dark surfa
 - Telemetry / Labels: `JetBrains Mono`, monospace
 
 ## Iconography & Favicon
-- **Starburst Pine** (`assets/favicon.svg`): three sharp chevron pine tiers crowned by a 4-point cinema starburst.
+- **Campfire Yule Logs** (`assets/favicon.svg`): three stacked circular log end-grains with growth rings beneath a warm campfire flame, reflecting the **Yulelog / Your Log** wordplay.
 - Tab favicon updates dynamically via SVG Data-URI to match the active theme accent.
 
 ## Motion & Accessibility

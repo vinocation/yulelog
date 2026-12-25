@@ -1,0 +1,18 @@
+name: Feature Request
+description: Propose a new tree theme, AI tool scanner, or visual effect
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Idea / Proposal
+      description: What would you like Yulelog to support?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Why is this useful?
+      description: Share your workflow or example use case.
+    validations:
+      required: false
