@@ -71,6 +71,26 @@ body[data-theme="emerald-fir"] {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
 }
 
 [hidden] {
@@ -754,7 +774,7 @@ body[data-lang="zh"] .hero-headline {
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition: border-color 170ms ease, background-color 170ms ease, box-shadow 170ms ease;
+  transition: transform 140ms ease, border-color 170ms ease, background-color 170ms ease, box-shadow 170ms ease;
 }
 
 .action-card-primary {
@@ -927,6 +947,7 @@ body[data-lang="zh"] .hero-headline {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+  transition: all 160ms ease;
 }
 
 .ap-copy:hover {
@@ -943,6 +964,7 @@ body[data-lang="zh"] .hero-headline {
   color: var(--muted);
   font-size: 17px;
   cursor: pointer;
+  transition: all 160ms ease;
 }
 
 .ap-close:hover {
@@ -1446,6 +1468,27 @@ body[data-lang="zh"] .gc-name {
   color: var(--accent-strong);
   border-color: var(--accent-border);
   background: var(--accent-soft);
+}
+
+/* Clean rounded tactile press feedback (replaces rectangular mobile tap highlight) */
+.lang-btn:active,
+.nav-pill:active,
+.theme-pill:active,
+.fx-pill:active,
+.preview-toggle:active,
+.poster-opt:active,
+.action-card:active,
+.ap-tab:active,
+.ap-copy:active,
+.ap-close:active,
+.gc-close:active,
+.gc-nav-btn:active,
+.gc-link-btn:active {
+  transform: scale(0.96);
+}
+
+.dock-item:active {
+  transform: scale(0.94);
 }
 
 /* Toast */
